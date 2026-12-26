@@ -1,0 +1,15 @@
+services:
+  ledger:
+    image: ${LEDGER_IMAGE:-local-ledger:latest}
+    container_name: local-ledger
+    restart: unless-stopped
+    environment:
+      LEDGER_DB_PATH: /data/ledger.db
+    ports:
+      - "${TAILSCALE_IP:-127.0.0.1}:8000:8000"
+    volumes:
+      - local-ledger-data:/data
+
+volumes:
+  local-ledger-data:
+    name: local-ledger-data
